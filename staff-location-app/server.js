@@ -206,7 +206,7 @@ function loginPage(message = "") {
 }
 
 function dashboardPage(user) {
-  const reportLocations = user.location === "ALL" ? ["MB", "SA", "BA", "BR"] : [user.location];
+  const reportLocations = user.location === "ALL" ? ["MB", "SA", "BA", "BR", "PS"] : [user.location];
   const reportCards = reportLocations.map((location) => {
     const pdfPath = path.join(STAFF_REPORT_DIR, `${location}.pdf`);
     const exists = fs.existsSync(pdfPath);
@@ -289,7 +289,7 @@ function serveStatic(req, res, pathname) {
 
 function getUploadLocation(pathname) {
   const requestedLocation = pathname.split("/").pop().toUpperCase();
-  return ["MB", "SA", "BA", "BR"].includes(requestedLocation) ? requestedLocation : "";
+  return ["MB", "SA", "BA", "BR", "PS"].includes(requestedLocation) ? requestedLocation : "";
 }
 
 function readRequestBody(req) {
@@ -422,7 +422,7 @@ const server = http.createServer(async (req, res) => {
   if (pathname.startsWith("/report/")) {
     const requestedLocation = pathname.split("/").pop().toUpperCase();
     const allowed = user.location === "ALL" || user.location === requestedLocation;
-    const valid = ["MB", "SA", "BA", "BR"].includes(requestedLocation);
+    const valid = ["MB", "SA", "BA", "BR", "PS"].includes(requestedLocation);
     if (!valid || !allowed) {
       send(res, 403, page("Forbidden", `<section class="notice"><h1>Forbidden</h1></section>`, user));
       return;
